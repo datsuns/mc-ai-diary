@@ -175,8 +175,10 @@ public class Trigger {
                 new me.datsuns.aidiary.DiaryEntry(day, System.currentTimeMillis(), diaryText)
         );
 
-        // シングルプレイ時、インベントリに日記本がなければ自動配布
-        me.datsuns.aidiary.client.DiaryBookHelper.ensureBookInInventory(client);
+        // 設定がONかつシングルプレイ時、インベントリに日記本がなければ自動配布
+        if (AIDiaryClient.ModConfig.giveDiaryBook) {
+            me.datsuns.aidiary.client.DiaryBookHelper.ensureBookInInventory(client);
+        }
 
         if (client.player == null) {
             return;

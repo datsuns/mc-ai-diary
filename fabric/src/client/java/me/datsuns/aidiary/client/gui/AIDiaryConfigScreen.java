@@ -14,23 +14,28 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.util.function.Consumer;
+import java.util.function.BiConsumer;
+import net.minecraft.client.gui.components.CycleButton;
 
 public class AIDiaryConfigScreen extends Screen {
     private final Screen parent;
     private final String initialApiKey;
-    private final Consumer<String> saveCallback;
+    private final boolean initialGiveDiaryBook;
+    private final BiConsumer<String, Boolean> saveCallback;
 
     private EditBox apiKeyBox;
+    private boolean giveDiaryBook;
     private Button saveButton;
     private Button validateButton;
     private StringWidget validationStatusWidget;
     private String validationStatus = "";
 
-    public AIDiaryConfigScreen(Screen parent, String initialApiKey, Consumer<String> saveCallback) {
+    public AIDiaryConfigScreen(Screen parent, String initialApiKey, boolean initialGiveDiaryBook, BiConsumer<String, Boolean> saveCallback) {
         super(Component.translatable("aidiary.config.title"));
         this.parent = parent;
         this.initialApiKey = initialApiKey != null ? initialApiKey : "";
+        this.initialGiveDiaryBook = initialGiveDiaryBook;
+        this.giveDiaryBook = initialGiveDiaryBook;
         this.saveCallback = saveCallback;
     }
 
@@ -44,10 +49,10 @@ public class AIDiaryConfigScreen extends Screen {
         StringWidget titleWidget = new StringWidget(centerX - 150, 20, 300, 20, this.title, this.font);
         this.addRenderableWidget(titleWidget);
 
-        StringWidget labelWidget = new StringWidget(centerX - 150, centerY - 35, 300, 10, Component.translatable("aidiary.config.apikey.label"), this.font);
+        StringWidget labelWidget = new StringWidget(centerX - 150, centerY - 55, 300, 10, Component.translatable("aidiary.config.apikey.label"), this.font);
         this.addRenderableWidget(labelWidget);
 
-        this.apiKeyBox = new EditBox(this.font, centerX - 150, centerY - 20, 200, 20, Component.translatable("aidiary.config.apikey.placeholder"));
+        this.apiKeyBox = new EditBox(this.font, centerX - 150, centerY - 40, 200, 20, Component.translatable("aidiary.config.apikey.placeholder"));
         this.apiKeyBox.setMaxLength(256);
         this.apiKeyBox.setValue(this.initialApiKey);
         
@@ -74,29 +79,35 @@ public class AIDiaryConfigScreen extends Screen {
         this.addRenderableWidget(this.apiKeyBox);
 
         this.validateButton = Button.builder(Component.translatable("aidiary.config.button.validate"), button -> validateApiKey())
-                .pos(centerX + 60, centerY - 20)
+                .pos(centerX + 60, centerY - 40)
                 .size(90, 20)
                 .build();
         this.addRenderableWidget(this.validateButton);
 
-        this.validationStatusWidget = new StringWidget(centerX - 150, centerY + 5, 300, 20, Component.empty(), this.font);
+        this.validationStatusWidget = new StringWidget(centerX - 150, centerY - 15, 300, 20, Component.empty(), this.font);
         this.addRenderableWidget(this.validationStatusWidget);
 
+        CycleButton<Boolean> giveBookButton = CycleButton.onOffBuilder(this.initialGiveDiaryBook)
+                .create(centerX - 150, centerY + 10, 300, 20, Component.translatable("aidiary.config.give_book.label"), (button, value) -> {
+                    this.giveDiaryBook = value;
+                });
+        this.addRenderableWidget(giveBookButton);
+
         this.saveButton = Button.builder(Component.translatable("aidiary.config.button.save"), button -> saveAndClose())
-                .pos(centerX - 150, centerY + 40)
+                .pos(centerX - 150, centerY + 45)
                 .size(145, 20)
                 .build();
         this.addRenderableWidget(this.saveButton);
 
         Button cancelButton = Button.builder(Component.translatable("aidiary.config.button.cancel"), button -> this.minecraft.gui.setScreen(this.parent))
-                .pos(centerX + 5, centerY + 40)
+                .pos(centerX + 5, centerY + 45)
                 .size(145, 20)
                 .build();
         this.addRenderableWidget(cancelButton);
     }
 
     private void saveAndClose() {
-        this.saveCallback.accept(this.apiKeyBox.getValue());
+        this.saveCallback.accept(this.apiKeyBox.getValue(), this.giveDiaryBook);
         this.minecraft.gui.setScreen(this.parent);
     }
 

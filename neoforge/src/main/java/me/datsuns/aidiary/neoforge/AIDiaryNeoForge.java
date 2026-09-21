@@ -15,9 +15,15 @@ public class AIDiaryNeoForge {
 
     public AIDiaryNeoForge(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.CLIENT, NeoForgeConfig.CLIENT_SPEC, "aidiary.toml");
-        modContainer.registerExtensionPoint(IConfigScreenFactory.class, (container, parent) -> new AIDiaryConfigScreen(parent, NeoForgeConfig.getGeminiApiKey(), newKey -> {
-            NeoForgeConfig.setGeminiApiKey(newKey);
-        }));
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class, (container, parent) -> new AIDiaryConfigScreen(
+                parent,
+                NeoForgeConfig.getGeminiApiKey(),
+                NeoForgeConfig.getGiveDiaryBook(),
+                (newKey, newGiveBook) -> {
+                    NeoForgeConfig.setGeminiApiKey(newKey);
+                    NeoForgeConfig.setGiveDiaryBook(newGiveBook);
+                }
+        ));
         modEventBus.addListener(this::onClientSetup);
         modEventBus.addListener(this::onConfigReload);
     }

@@ -24,13 +24,26 @@ public final class NeoForgeConfig {
         CLIENT_SPEC.save();
     }
 
+    public static boolean getGiveDiaryBook() {
+        return CLIENT_VALUES.giveDiaryBook.get();
+    }
+
+    public static void setGiveDiaryBook(boolean value) {
+        CLIENT_VALUES.giveDiaryBook.set(value);
+        CLIENT_SPEC.save();
+    }
+
     private static final class ConfigValues {
         private final ModConfigSpec.ConfigValue<String> geminiApiKey;
+        private final ModConfigSpec.BooleanValue giveDiaryBook;
 
         ConfigValues(ModConfigSpec.Builder builder) {
             this.geminiApiKey = builder
                     .comment("Gemini API key used to generate diary entries.")
                     .define("GeminiApikey", "");
+            this.giveDiaryBook = builder
+                    .comment("Whether to automatically give the diary book item in singleplayer.")
+                    .define("giveDiaryBook", false);
         }
     }
 }

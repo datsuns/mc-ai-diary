@@ -12,7 +12,7 @@ Minecraft 26.3 対応リリース（Fabric & NeoForge）！
 - Modrinth へのパブリッシュ自動化処理を改善
 - 使用する Gemini モデルを `gemini-3.1-flash-lite` に更新
 - **新機能**: 生成された日記をワールド/サーバーごとに自動保存する機能を追加
-- **新機能**: ゲーム内で過去の日記を見開き本画面で閲覧できる機能を追加（特製本アイテムの自動配布およびチャットの `[📖 日記を開く]` リンク）
+- **新機能**: ゲーム内で過去の日記を見開き本画面で閲覧できる機能を追加（チャットの `[📖 日記を開く]` リンク、および設定でONにできる特製本アイテムの自動配布）
 
 ## English
 
@@ -26,4 +26,4 @@ Release for Minecraft 26.3 (Fabric & NeoForge)!
 - Improved Modrinth publication workflow
 - Updated Gemini model to `gemini-3.1-flash-lite`
 - **New Feature**: Automatically saves diaries per world/server
-- **New Feature**: Review past diaries anytime via in-game book screen (auto-delivered AI Diary book & chat `[📖 日記を開く]` link)
+- **New Feature**: Review past diaries anytime via in-game book screen (chat `[📖 日記を開く]` link & optional AI Diary book item delivery)

@@ -10,5 +10,6 @@
   "aidiary.config.status.validating": "Validating...",
   "aidiary.config.status.success": "Validation Successful!",
   "aidiary.config.status.failed": "Validation Failed! (HTTP %s)",
-  "aidiary.config.status.error": "Error: %s"
+  "aidiary.config.status.error": "Error: %s",
+  "aidiary.config.give_book.label": "Give Diary Book Item"
 }

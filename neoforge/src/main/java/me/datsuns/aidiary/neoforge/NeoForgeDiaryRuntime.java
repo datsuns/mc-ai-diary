@@ -128,8 +128,10 @@ public final class NeoForgeDiaryRuntime {
                 new me.datsuns.aidiary.DiaryEntry(day, System.currentTimeMillis(), diaryText)
         );
 
-        // シングルプレイ時、インベントリに日記本がなければ自動配布
-        me.datsuns.aidiary.client.DiaryBookHelper.ensureBookInInventory(minecraft);
+        // 設定がONかつシングルプレイ時、インベントリに日記本がなければ自動配布
+        if (NeoForgeConfig.getGiveDiaryBook()) {
+            me.datsuns.aidiary.client.DiaryBookHelper.ensureBookInInventory(minecraft);
+        }
 
         if (minecraft.player == null) {
             return;
