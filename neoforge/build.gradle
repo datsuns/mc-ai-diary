@@ -5,7 +5,7 @@ import com.modrinth.minotaur.dependencies.ModDependency
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.147'
     id 'idea'
     id "com.modrinth.minotaur"
 }

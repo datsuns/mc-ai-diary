@@ -8,6 +8,7 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
 logoFile="assets/aidiary/icon.png"
+iconFile="assets/aidiary/icon.png"
 
 [[dependencies.${mod_id}]]
 modId="neoforge"
