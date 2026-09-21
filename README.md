@@ -6,9 +6,30 @@
 [![Modrinth downloads](https://img.shields.io/modrinth/dt/NBv764f5?logo=modrinth&label=Modrinth&color=2200FF)](https://modrinth.com/mod/ai-diary)
 
 Automatic Diary Generator by Gemini AI. Supports both Fabric and NeoForge.  
-Generated Diary will be posted as chat. Diary text depends on your playing✌️
+Generated Diary will be posted as chat. Diary text depends on your playing✌️  
+Diaries are automatically saved per world/server and can be reviewed anytime in a book UI📖
 
 ![Play Screen](./images/screenshot.png)
+
+## Diary History & Book Feature (v3.2.0+)
+
+### How to Read Diaries
+1. **AI Diary Book Item**:
+   * In singleplayer, a special book item ("AI Diary") is automatically delivered to your inventory at sunrise when a diary is generated.
+   * Right-click the book to open the vanilla book screen, showing all past diaries starting from the latest day.
+   * Even if you lose or discard the book, opening any newly delivered book later will still show the full history from Day 1.
+2. **Chat Link / Command**:
+   * Click `[📖 日記を開く]` at the end of the chat diary message, or run `/aidiary open` in chat to open the diary screen anytime without an item.
+
+### Storage Locations
+* **Singleplayer**: `.minecraft/saves/<world_name>/aidiary/history.json`
+  * Stored inside your world save, so your diaries stay with your world during backups or migrations.
+* **Multiplayer**: `.minecraft/aidiary/servers/<server_name_ip>/history.json`
+
+> [!NOTE]
+> **Multiplayer Server Notice**  
+> If a server at the same IP and saved server name resets or recreates its world, diaries will continue in the same file. To start fresh, change the saved server name in your multiplayer list or delete/move the `history.json` file.
+
 
 ## Download
 

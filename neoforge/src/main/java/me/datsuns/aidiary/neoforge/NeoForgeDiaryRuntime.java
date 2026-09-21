@@ -111,22 +111,56 @@ public final class NeoForgeDiaryRuntime {
             }
             minecraft.execute(() -> {
                 this.pendingDiary = null;
-                deliverDiary(text);
+                deliverDiary(day, text);
             });
         });
     }
 
-    private void deliverDiary(String diaryText) {
+    private void deliverDiary(long day, String diaryText) {
         if (diaryText == null || diaryText.isEmpty()) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
+
+        // 日記履歴を保存
+        me.datsuns.aidiary.DiaryStorage.saveEntry(
+                me.datsuns.aidiary.client.DiaryBookHelper.getHistoryPath(minecraft),
+                new me.datsuns.aidiary.DiaryEntry(day, System.currentTimeMillis(), diaryText)
+        );
+
+        // シングルプレイ時、インベントリに日記本がなければ自動配布
+        me.datsuns.aidiary.client.DiaryBookHelper.ensureBookInInventory(minecraft);
+
         if (minecraft.player == null) {
             return;
         }
         for (String chunk : this.diaryGenerator.chunkForChat(diaryText)) {
             minecraft.player.sendSystemMessage(Component.literal(chunk));
         }
+        minecraft.player.sendSystemMessage(me.datsuns.aidiary.client.DiaryBookHelper.createOpenDiaryButton());
+    }
+
+    @SubscribeEvent
+    public void onRightClickItem(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem event) {
+        if (me.datsuns.aidiary.client.DiaryBookHelper.isDiaryBook(event.getItemStack())) {
+            if (event.getLevel().isClientSide()) {
+                me.datsuns.aidiary.client.DiaryBookHelper.openDiaryScreen(Minecraft.getInstance());
+            }
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onRegisterClientCommands(net.neoforged.neoforge.client.event.RegisterClientCommandsEvent event) {
+        event.getDispatcher().register(net.minecraft.commands.Commands.literal("aidiary")
+                .then(net.minecraft.commands.Commands.literal("open")
+                        .executes(context -> {
+                            Minecraft.getInstance().execute(() -> {
+                                me.datsuns.aidiary.client.DiaryBookHelper.openDiaryScreen(Minecraft.getInstance());
+                            });
+                            return 1;
+                        })));
     }
 
     private void notifyFailure(String reason) {

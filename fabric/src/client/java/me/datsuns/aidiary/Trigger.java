@@ -76,6 +76,12 @@ public class Trigger {
         UseItemCallback.EVENT.register((player, world, hand) -> {
             if (player != null) {
                 ItemStack stack = player.getItemInHand(hand);
+                if (me.datsuns.aidiary.client.DiaryBookHelper.isDiaryBook(stack)) {
+                    if (world.isClientSide()) {
+                        me.datsuns.aidiary.client.DiaryBookHelper.openDiaryScreen(Minecraft.getInstance());
+                    }
+                    return InteractionResult.SUCCESS;
+                }
                 if (stack != null && !stack.isEmpty()) {
                     this.stats.onItemUsed(stack.getHoverName().getString());
                 }
@@ -153,21 +159,32 @@ public class Trigger {
             }
             client.execute(() -> {
                 this.pendingDiary = null;
-                deliverDiary(client, text);
+                deliverDiary(client, day, text);
             });
         });
     }
 
-    private void deliverDiary(Minecraft client, String diaryText) {
+    private void deliverDiary(Minecraft client, long day, String diaryText) {
         if (diaryText == null || diaryText.isEmpty()) {
             return;
         }
+
+        // 日記をワールド/サーバーごとのファイルに保存
+        me.datsuns.aidiary.DiaryStorage.saveEntry(
+                me.datsuns.aidiary.client.DiaryBookHelper.getHistoryPath(client),
+                new me.datsuns.aidiary.DiaryEntry(day, System.currentTimeMillis(), diaryText)
+        );
+
+        // シングルプレイ時、インベントリに日記本がなければ自動配布
+        me.datsuns.aidiary.client.DiaryBookHelper.ensureBookInInventory(client);
+
         if (client.player == null) {
             return;
         }
         for (String chunk : this.diaryGenerator.chunkForChat(diaryText)) {
             client.player.sendSystemMessage(Component.literal(chunk));
         }
+        client.player.sendSystemMessage(me.datsuns.aidiary.client.DiaryBookHelper.createOpenDiaryButton());
     }
 
     private void notifyFailure(Minecraft client, String reason) {

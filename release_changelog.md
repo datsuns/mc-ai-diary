@@ -11,6 +11,8 @@ Minecraft 26.3 対応リリース（Fabric & NeoForge）！
 - NeoForge の MOD 一覧画面向けに `iconFile` 定義を追加
 - Modrinth へのパブリッシュ自動化処理を改善
 - 使用する Gemini モデルを `gemini-3.1-flash-lite` に更新
+- **新機能**: 生成された日記をワールド/サーバーごとに自動保存する機能を追加
+- **新機能**: ゲーム内で過去の日記を見開き本画面で閲覧できる機能を追加（特製本アイテムの自動配布およびチャットの `[📖 日記を開く]` リンク）
 
 ## English
 
@@ -23,3 +25,5 @@ Release for Minecraft 26.3 (Fabric & NeoForge)!
 - Added `iconFile` definition for NeoForge mod list icon support
 - Improved Modrinth publication workflow
 - Updated Gemini model to `gemini-3.1-flash-lite`
+- **New Feature**: Automatically saves diaries per world/server
+- **New Feature**: Review past diaries anytime via in-game book screen (auto-delivered AI Diary book & chat `[📖 日記を開く]` link)

@@ -22,5 +22,16 @@ public class AIDiaryClient implements ClientModInitializer {
                 new Stats(),
                 new DiaryGenerator(ModConfig.GeminiApikey)
         );
+
+        net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            dispatcher.register(net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal("aidiary")
+                    .then(net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal("open")
+                            .executes(context -> {
+                                net.minecraft.client.Minecraft.getInstance().execute(() -> {
+                                    me.datsuns.aidiary.client.DiaryBookHelper.openDiaryScreen(net.minecraft.client.Minecraft.getInstance());
+                                });
+                                return 1;
+                            })));
+        });
     }
 }
