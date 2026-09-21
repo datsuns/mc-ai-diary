@@ -92,7 +92,7 @@ def main():
     token = args.token or os.environ.get("MODRINTH_TOKEN", "").strip()
     raw_project_id = args.project_id or props.get("modrinth_project_id", "NBv764f5")
     project_id = resolve_project_base62_id(raw_project_id, token) if (token or not args.dry_run) else raw_project_id
-    mod_version = args.version or props.get("mod_version", "3.2.0")
+    mod_version = args.version or props.get("mod_version", "4.0.0")
     mc_version = args.minecraft_version or props.get("minecraft_version", "26.3")
     archives_base_name = props.get("archives_base_name", "ai-diary")
 

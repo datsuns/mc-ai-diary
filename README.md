@@ -11,7 +11,7 @@ Diaries are automatically saved per world/server and can be reviewed anytime in 
 
 ![Play Screen](./images/screenshot.png)
 
-## Diary History & Book Feature (v3.2.0+)
+## Diary History & Book Feature (v4.0.0+)
 
 ### How to Read Diaries
 1. **Chat Link / Command (Default)**:
