@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 public class DiaryGenerator {
     private static final Pattern RETRYABLE_ERROR_PATTERN = Pattern.compile("overloaded|unavailable|timeout|temporarily", Pattern.CASE_INSENSITIVE);
     private static final int MAX_LENGTH_PER_CHAT = 240;
-    private static final String GEMINI_MODEL_NAME = "gemini-2.5-flash";
+    private static final String GEMINI_MODEL_NAME = "gemini-3.1-flash-lite";
     private static final int GEMINI_MAX_RETRIES = 3;
     private static final long GEMINI_RETRY_DELAY_MS = 2500L;
 
