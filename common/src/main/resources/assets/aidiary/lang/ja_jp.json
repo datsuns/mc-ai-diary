@@ -11,5 +11,5 @@
   "aidiary.config.status.success": "確認成功！",
   "aidiary.config.status.failed": "確認失敗！ (HTTP %s)",
   "aidiary.config.status.error": "エラー: %s",
-  "aidiary.config.give_book.label": "日記本を配布"
+  "aidiary.config.give_book.label": "日記本を配布 (シングルプレイ専用)"
 }
