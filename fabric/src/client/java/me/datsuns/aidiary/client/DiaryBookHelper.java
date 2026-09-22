@@ -192,7 +192,7 @@ public final class DiaryBookHelper {
     }
 
     public static Component createOpenDiaryButton() {
-        return Component.literal(" [📖 日記を開く]")
+        return Component.translatable("aidiary.chat.open_diary")
                 .withStyle(style -> style
                         .withColor(ChatFormatting.GOLD)
                         .withUnderlined(true)
