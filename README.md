@@ -14,21 +14,34 @@ Diaries are automatically saved per world/server and can be reviewed anytime in 
 ## Diary History & Book Feature (v4.0.0+)
 
 ### How to Read Diaries
+
 1. **Chat Link / Command (Default)**:
-   * Click `[📖 日記を開く]` at the end of the chat diary message, or run `/aidiary open` in chat to open the book UI anytime without needing an item.
-2. **AI Diary Book Item (Optional)**:
+   * Click `[📖 Open Diary]` at the end of the chat diary message, or run `/aidiary open` in chat to open the book UI anytime without needing an item.
+   * <img src=./images/diary_book_link_en.png alt="link to open diary" width="500"/>
+2. **AI Diary Book Item (Optional / Single Play Only)**:
    * Enable "**Give Diary Book Item**" in the mod config screen (Mod Menu / Mod list config). When enabled, an "AI Diary" book is automatically delivered to your inventory at sunrise in singleplayer (default is **OFF**).
+      * <img src=./images/config_screen_en.png alt="the config screen" width="500"/>
    * Right-click the book to open the book screen and browse your diary history.
+      * <img src=./images/read_diary_book_en.png alt="diary book item" width="500"/>
    * Even if you lose or discard the book, opening any newly delivered book later will still show the full history from Day 1.
 
 ### Storage Locations
+
 * **Singleplayer**: `.minecraft/saves/<world_name>/aidiary/history.json`
-  * Stored inside your world save, so your diaries stay with your world during backups or migrations.
+   * Stored inside your world save, so your diaries stay with your world during backups or migrations.
 * **Multiplayer**: `.minecraft/aidiary/servers/<server_name_ip>/history.json`
 
-> [!NOTE]
-> **Multiplayer Server Notice**  
-> If a server at the same IP and saved server name resets or recreates its world, diaries will continue in the same file. To start fresh, change the saved server name in your multiplayer list or delete/move the `history.json` file.
+### NOTE for Storage Locations
+
+**Multiplayer Server Notice**  
+
+That storage location is decided by IP address and name of server.
+If a server at the same IP and saved server name resets or recreates its world, **diaries will continue in the same file.**
+
+You need one of fllowings to start fresh.
+
+* Change the saved server name in your multiplayer list.
+* Delete/Move the `history.json` file.
 
 
 ## Download
@@ -70,7 +83,7 @@ This mod ships builds for Fabric and NeoForge.
 #### after v3.1.0 ~
 
 * set API key by config menu
-  * ![config screen](./images/config_gemini_api_key_en.png)
+  * ![config screen](./images/config_screen_en.png)
 
 #### ~ v3.0.0
 
