@@ -2,7 +2,7 @@
 
 - **Mod Name**: AI Diary
 - **Mod ID**: `aidiary`
-- **Target Minecraft Version**: 26.3
+- **Target Minecraft Version**: 26.4.1
 - **Platforms**: Fabric & NeoForge (Multi-loader)
 
 ---
